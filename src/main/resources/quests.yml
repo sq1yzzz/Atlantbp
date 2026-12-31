@@ -1,0 +1,20 @@
+# type: MENU (ПКМ по звезде) | LOCATION (дойти) | PROGRESS (/aqp progress <игрок> <цель> <кол-во>)
+# location = точка стрелки: мир,x,y,z (замените на свои)
+story:
+  - {id: menu, type: MENU, name: "Открой меню", goal: 1, xp: 50}
+  - {id: npc, type: LOCATION, name: "Найди проводника", location: "world,10,65,10", goal: 1, xp: 50}
+  - {id: dbd_join, type: PROGRESS, target: dbd_join, name: "Зайди в DBD", location: "world,50,65,20", goal: 1, xp: 100}
+  - {id: dbd_win, type: PROGRESS, target: dbd_win, name: "Победи в DBD", goal: 1, xp: 250}
+  - {id: shop, type: LOCATION, name: "Посети ʍᴀᴦᴀɜин", location: "world,-20,65,35", goal: 1, xp: 100}
+daily:
+  d_play: {target: dbd_join, name: "Сыграй 3 матча DBD", goal: 3, xp: 120}
+  d_win: {target: dbd_win, name: "Победи в DBD", goal: 1, xp: 150}
+  d_gen: {target: dbd_generator, name: "Почини 5 генераторов", goal: 5, xp: 130}
+  d_save: {target: dbd_rescue, name: "Спаси 3 выживших", goal: 3, xp: 130}
+  d_escape: {target: dbd_escape, name: "Сбеги 2 раза", goal: 2, xp: 140}
+  d_hook: {target: dbd_hook, name: "Повесь 4 жертвы", goal: 4, xp: 140}
+weekly:
+  w_win: {target: dbd_win, name: "15 побед в DBD", goal: 15, xp: 900}
+  w_gen: {target: dbd_generator, name: "50 генераторов", goal: 50, xp: 800}
+  w_play: {target: dbd_join, name: "30 матчей DBD", goal: 30, xp: 750}
+  w_save: {target: dbd_rescue, name: "25 спасений", goal: 25, xp: 850}

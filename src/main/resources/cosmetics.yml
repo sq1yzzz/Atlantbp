@@ -1,0 +1,199 @@
+# Новый предмет = новая строка. y — высота над головой, spin — вращение
+title: "<gradient:#FF6EC7:#7B2FF7>ᴋᴏᴄʍᴇᴛиᴋᴀ • ʍᴀᴦᴀɜин</gradient>"
+items:
+  hat_dragon: {type: HAT, name: "<gradient:#C77DFF:#7B2FF7>Голова дракона</gradient>", price: 300, currency: ATLANTS, material: DRAGON_HEAD, scale: 0.6, y: 0.35}
+  hat_beacon: {type: HAT, name: "<gradient:#00E5FF:#0077FF>Маяк</gradient>", price: 2000, currency: MC_COINS, material: BEACON, scale: 0.4, y: 0.35}
+  hat_space: {type: HAT, name: "<gradient:#00E5FF:#0077FF>Шлем космонавта</gradient>", price: 150, currency: ATLANTS, material: GLASS, scale: 0.72, y: 0}
+  hat_amethyst: {type: HAT, name: "<gradient:#C77DFF:#7B2FF7>Аметистовая корона</gradient>", price: 1800, currency: MC_COINS, material: AMETHYST_CLUSTER, scale: 0.55, y: 0.4}
+  hat_skull: {type: HAT, name: "<gradient:#FF4D00:#B00000>Адский череп</gradient>", price: 200, currency: ATLANTS, material: WITHER_SKELETON_SKULL, scale: 0.6, y: 0.35}
+  hat_totem: {type: HAT, name: "<gradient:#FFD700:#FFA500>Тотем</gradient>", price: 1200, currency: MC_COINS, material: TOTEM_OF_UNDYING, scale: 0.5, y: 0.45}
+  hat_lantern: {type: HAT, name: "<gradient:#00E5FF:#0077FF>Фонарь душ</gradient>", price: 900, currency: MC_COINS, material: SOUL_LANTERN, scale: 0.45, y: 0.4}
+  hat_cake: {type: HAT, name: "<gradient:#FF9ECF:#FF4FA3>Тортик</gradient>", price: 700, currency: MC_COINS, material: CAKE, scale: 0.55, y: 0.3}
+  hat_pumpkin: {type: HAT, name: "<gradient:#FF4D00:#B00000>Тыква</gradient>", price: 800, currency: MC_COINS, material: JACK_O_LANTERN, scale: 0.45, y: 0.35}
+  hat_star: {type: HAT, name: "<gradient:#FFD700:#FFA500>Звезда</gradient>", price: 250, currency: ATLANTS, material: NETHER_STAR, scale: 0.45, y: 0.5}
+  hat_conduit: {type: HAT, name: "<gradient:#00E5FF:#0077FF>Сердце моря</gradient>", price: 180, currency: ATLANTS, material: CONDUIT, scale: 0.5, y: 0.45}
+  wings_fire: {type: WINGS, name: "<gradient:#FF4D00:#B00000>Огненные</gradient>", price: 3000, currency: MC_COINS, material: BLAZE_POWDER, particle: FLAME, colors: "#ffe259 #ff2a00", glow: true}
+  wings_angel: {type: WINGS, name: "<gradient:#FFFFFF:#BEE9FF>Ангельские</gradient>", price: 400, currency: ATLANTS, material: FEATHER, particle: END_ROD, colors: "#ffffff #a8d8ff"}
+  wings_dragon: {type: WINGS, name: "<gradient:#C77DFF:#7B2FF7>Драконьи</gradient>", price: 450, currency: ATLANTS, material: DRAGON_BREATH, particle: DRAGON_BREATH, colors: "#3a0a5e #c44dff", shape: DRAGON}
+  wings_soul: {type: WINGS, name: "<gradient:#00E5FF:#0077FF>Душевные</gradient>", price: 3500, currency: MC_COINS, material: SOUL_TORCH, particle: SOUL_FIRE_FLAME, colors: "#c8ffff #0066ff", shape: DRAGON}
+  wings_sakura: {type: WINGS, name: "<gradient:#FF9ECF:#FF4FA3>Сакура</gradient>", price: 2500, currency: MC_COINS, material: CHERRY_SAPLING, particle: CHERRY_LEAVES, colors: "#ffffff #ff5fa8"}
+  wings_storm: {type: WINGS, name: "<gradient:#00E5FF:#0077FF>Грозовые</gradient>", price: 350, currency: ATLANTS, material: LIGHTNING_ROD, particle: ELECTRIC_SPARK, colors: "#ffffff #00b7ff"}
+  wings_crystal: {type: WINGS, name: "<gradient:#C77DFF:#7B2FF7>Кристальные</gradient>", price: 600, currency: ATLANTS, material: AMETHYST_SHARD, particle: END_ROD, item: AMETHYST_SHARD, colors: "#f0d0ff #7b2ff7"}
+  pet_star: {type: PET, name: "<gradient:#FFD700:#FFA500>Звёздочка</gradient>", price: 300, currency: ATLANTS, material: NETHER_STAR, scale: 0.35, spin: true}
+  pet_slime: {type: PET, name: "<gradient:#7CFF6B:#00B36B>Слизень</gradient>", price: 1000, currency: MC_COINS, material: SLIME_BLOCK, scale: 0.35, spin: true}
+  pet_heart: {type: PET, name: "<gradient:#00E5FF:#0077FF>Сердце океана</gradient>", price: 250, currency: ATLANTS, material: HEART_OF_THE_SEA, scale: 0.35, spin: true}
+  pet_skull: {type: PET, name: "<gradient:#FF4D00:#B00000>Черепок</gradient>", price: 1500, currency: MC_COINS, material: SKELETON_SKULL, scale: 0.35, spin: true}
+  pet_eye: {type: PET, name: "<gradient:#7CFF6B:#00B36B>Око Эндера</gradient>", price: 2000, currency: MC_COINS, material: ENDER_EYE, scale: 0.35, spin: true}
+
+  trail_heart: {type: TRAIL, name: "<gradient:#FF9ECF:#FF4FA3>Сердечки</gradient>", price: 1000, currency: MC_COINS, material: POPPY, particle: HEART}
+  trail_note: {type: TRAIL, name: "<gradient:#7CFF6B:#00B36B>Мелодия</gradient>", price: 1200, currency: MC_COINS, material: NOTE_BLOCK, particle: NOTE}
+  trail_soul: {type: TRAIL, name: "<gradient:#00E5FF:#0077FF>Шаги душ</gradient>", price: 150, currency: ATLANTS, material: SOUL_SAND, particle: SOUL_FIRE_FLAME}
+  trail_totem: {type: TRAIL, name: "<gradient:#FFD700:#FFA500>Триумф</gradient>", price: 300, currency: ATLANTS, material: TOTEM_OF_UNDYING, particle: TOTEM_OF_UNDYING}
+
+  # Модели из деталей: "МАТЕРИАЛ x y z ширина высота длина [поворотY] [взмах]"
+  hat_crown:
+    type: HAT
+    name: "<gradient:#FFD700:#FFA500>Королевская корона</gradient>"
+    price: 1500
+    currency: MC_COINS
+    material: GOLD_BLOCK
+    glow: true
+    parts:
+      - "GOLD_BLOCK 0 .28 .26 .57 .09 .05"
+      - "GOLD_BLOCK 0 .28 -.26 .57 .09 .05"
+      - "GOLD_BLOCK .26 .28 0 .05 .09 .57"
+      - "GOLD_BLOCK -.26 .28 0 .05 .09 .57"
+      - "GOLD_BLOCK -0.26 0.39 -0.26 .06 0.14 .06"
+      - "GOLD_BLOCK -0.26 0.36 0 .06 0.09 .06"
+      - "GOLD_BLOCK -0.26 0.39 0.26 .06 0.14 .06"
+      - "GOLD_BLOCK 0 0.36 -0.26 .06 0.09 .06"
+      - "GOLD_BLOCK 0 0.36 0.26 .06 0.09 .06"
+      - "GOLD_BLOCK 0.26 0.39 -0.26 .06 0.14 .06"
+      - "GOLD_BLOCK 0.26 0.36 0 .06 0.09 .06"
+      - "GOLD_BLOCK 0.26 0.39 0.26 .06 0.14 .06"
+      - "REDSTONE_BLOCK 0 .29 .29 .08 .06 .03"
+      - "DIAMOND_BLOCK .17 .29 .29 .05 .04 .03"
+      - "DIAMOND_BLOCK -.17 .29 .29 .05 .04 .03"
+  hat_santa:
+    type: HAT
+    name: "<gradient:#FF3B3B:#FFFFFF>Новогодний колпак</gradient>"
+    price: 900
+    currency: MC_COINS
+    material: RED_WOOL
+    parts:
+      - "WHITE_WOOL 0 .28 0 .58 .1 .58"
+      - "RED_WOOL 0 .39 0 .46 .14 .46"
+      - "RED_WOOL .04 .52 -.04 .32 .14 .32"
+      - "RED_WOOL .1 .63 -.09 .2 .12 .2"
+      - "WHITE_WOOL .18 .68 -.13 .13 .13 .13"
+  hat_cylinder:
+    type: HAT
+    name: "<gradient:#AAAAAA:#FFFFFF>Цилиндр</gradient>"
+    price: 1100
+    currency: MC_COINS
+    material: BLACK_CONCRETE
+    parts:
+      - "BLACK_CONCRETE 0 .27 0 .68 .05 .68"
+      - "BLACK_CONCRETE 0 .5 0 .42 .42 .42"
+      - "RED_CONCRETE 0 .34 0 .44 .08 .44"
+  hat_halo:
+    type: HAT
+    name: "<gradient:#FFF6A8:#FFD700>Нимб</gradient>"
+    price: 220
+    currency: ATLANTS
+    material: GLOWSTONE
+    glow: true
+    spin: true
+    parts:
+      - "GLOWSTONE 0.000 .55 0.300 .125 .05 .06 0.0"
+      - "GLOWSTONE 0.115 .55 0.277 .125 .05 .06 22.5"
+      - "GLOWSTONE 0.212 .55 0.212 .125 .05 .06 45.0"
+      - "GLOWSTONE 0.277 .55 0.115 .125 .05 .06 67.5"
+      - "GLOWSTONE 0.300 .55 0.000 .125 .05 .06 90.0"
+      - "GLOWSTONE 0.277 .55 -0.115 .125 .05 .06 112.5"
+      - "GLOWSTONE 0.212 .55 -0.212 .125 .05 .06 135.0"
+      - "GLOWSTONE 0.115 .55 -0.277 .125 .05 .06 157.5"
+      - "GLOWSTONE 0.000 .55 -0.300 .125 .05 .06 180.0"
+      - "GLOWSTONE -0.115 .55 -0.277 .125 .05 .06 202.5"
+      - "GLOWSTONE -0.212 .55 -0.212 .125 .05 .06 225.0"
+      - "GLOWSTONE -0.277 .55 -0.115 .125 .05 .06 247.5"
+      - "GLOWSTONE -0.300 .55 -0.000 .125 .05 .06 270.0"
+      - "GLOWSTONE -0.277 .55 0.115 .125 .05 .06 292.5"
+      - "GLOWSTONE -0.212 .55 0.212 .125 .05 .06 315.0"
+      - "GLOWSTONE -0.115 .55 0.277 .125 .05 .06 337.5"
+  hat_horns:
+    type: HAT
+    name: "<gradient:#FF4D00:#B00000>Рога демона</gradient>"
+    price: 180
+    currency: ATLANTS
+    material: RED_NETHER_BRICKS
+    parts:
+      - "NETHER_BRICKS 0.19 .29 .06 .13 .14 .13"
+      - "NETHER_BRICKS 0.25 .39 .06 .09 .12 .09"
+      - "RED_NETHER_BRICKS 0.28 .49 .09 .06 .11 .06"
+      - "NETHER_BRICKS -0.19 .29 .06 .13 .14 .13"
+      - "NETHER_BRICKS -0.25 .39 .06 .09 .12 .09"
+      - "RED_NETHER_BRICKS -0.28 .49 .09 .06 .11 .06"
+  pet_bee:
+    type: PET
+    name: "<gradient:#FFD700:#FFF6A8>Пчёлка</gradient>"
+    price: 2200
+    currency: MC_COINS
+    material: HONEYCOMB_BLOCK
+    parts:
+      - "YELLOW_CONCRETE 0 0 0 .24 .22 .32"
+      - "BLACK_CONCRETE 0 0 -.09 .25 .23 .06"
+      - "BLACK_CONCRETE 0 0 .03 .25 .23 .06"
+      - "BLACK_CONCRETE .07 .03 .165 .05 .07 .02"
+      - "BLACK_CONCRETE -.07 .03 .165 .05 .07 .02"
+      - "WHITE_STAINED_GLASS .18 .14 -.02 .22 .02 .14 0 35"
+      - "WHITE_STAINED_GLASS -.18 .14 -.02 .22 .02 .14 0 -35"
+  pet_ghost:
+    type: PET
+    name: "<gradient:#FFFFFF:#BEE9FF>Призрак</gradient>"
+    price: 260
+    currency: ATLANTS
+    material: WHITE_CONCRETE
+    glow: true
+    parts:
+      - "WHITE_CONCRETE 0 0 0 .28 .3 .24"
+      - "WHITE_CONCRETE -.09 -.18 0 .08 .1 .2"
+      - "WHITE_CONCRETE .09 -.18 0 .08 .1 .2"
+      - "BLACK_CONCRETE .06 .04 .125 .05 .08 .02"
+      - "BLACK_CONCRETE -.06 .04 .125 .05 .08 .02"
+  arrow_default:
+    type: ARROW
+    name: "<gradient:#00E5FF:#0077FF>Стандарт</gradient>"
+    price: 0
+    currency: MC_COINS
+    material: SEA_LANTERN
+    particle: END_ROD
+    glow: true
+    parts:
+      - "LIGHT_BLUE_CONCRETE 0 0 -.12 .08 .08 .5"
+      - "SEA_LANTERN -.11 0 .18 .09 .09 .34 45"
+      - "SEA_LANTERN .11 0 .18 .09 .09 .34 -45"
+      - "SEA_LANTERN 0 0 .29 .09 .09 .09 45"
+      - "LIGHT_BLUE_CONCRETE 0 0 -.4 .2 .03 .09"
+  arrow_fire:
+    type: ARROW
+    name: "<gradient:#FF4D00:#B00000>Пламя</gradient>"
+    price: 800
+    currency: MC_COINS
+    material: SHROOMLIGHT
+    particle: FLAME
+    glow: true
+    parts:
+      - "ORANGE_CONCRETE 0 0 -.12 .08 .08 .5"
+      - "SHROOMLIGHT -.11 0 .18 .09 .09 .34 45"
+      - "SHROOMLIGHT .11 0 .18 .09 .09 .34 -45"
+      - "SHROOMLIGHT 0 0 .29 .09 .09 .09 45"
+      - "ORANGE_CONCRETE 0 0 -.4 .2 .03 .09"
+  arrow_end:
+    type: ARROW
+    name: "<gradient:#C77DFF:#7B2FF7>Энд</gradient>"
+    price: 120
+    currency: ATLANTS
+    material: AMETHYST_BLOCK
+    particle: DRAGON_BREATH
+    glow: true
+    parts:
+      - "PURPUR_BLOCK 0 0 -.12 .08 .08 .5"
+      - "AMETHYST_BLOCK -.11 0 .18 .09 .09 .34 45"
+      - "AMETHYST_BLOCK .11 0 .18 .09 .09 .34 -45"
+      - "AMETHYST_BLOCK 0 0 .29 .09 .09 .09 45"
+      - "PURPUR_BLOCK 0 0 -.4 .2 .03 .09"
+  arrow_trident:
+    type: ARROW
+    name: "<gradient:#00E5FF:#0077FF>Морская</gradient>"
+    price: 200
+    currency: ATLANTS
+    material: DIAMOND_BLOCK
+    particle: ELECTRIC_SPARK
+    glow: true
+    parts:
+      - "PRISMARINE_BRICKS 0 0 -.12 .08 .08 .5"
+      - "DIAMOND_BLOCK -.11 0 .18 .09 .09 .34 45"
+      - "DIAMOND_BLOCK .11 0 .18 .09 .09 .34 -45"
+      - "DIAMOND_BLOCK 0 0 .29 .09 .09 .09 45"
+      - "PRISMARINE_BRICKS 0 0 -.4 .2 .03 .09"

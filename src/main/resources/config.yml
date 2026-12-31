@@ -1,0 +1,20 @@
+prefix: "<gradient:#00E5FF:#7B2FF7><bold>ᴀᴛʟᴀɴᴛ ᴡᴏʀʟᴅ</bold></gradient> <dark_gray>» "
+menu-item: {material: NETHER_STAR, slot: 8, give-on-join: true, name: "<gradient:#FFD700:#FF6EC7>ʍᴇню</gradient>"}
+render: {period: 2, arrow-height: 2.35, reach-distance: 3.5, view-range: 48, arrow-forward: 1.8}
+# provider: VAULT или COMMAND. Для COMMAND balance (PAPI) обязателен: без него покупка отклоняется
+currencies:
+  MC_COINS: {name: "<gold>ʍᴄ-ᴋᴏиɴы", provider: VAULT}
+  ATLANTS: {name: "<aqua>ᴀᴛʟᴀɴᴛы", provider: COMMAND, balance: "%playerpoints_points%", take: "points take %player% %amount%"}
+# VIP из GUI действует до смены season; не выдавайте здесь право aqp.battlepass.vip навсегда
+vip-purchase: {currency: ATLANTS, price: 500, commands: []}
+daily: {amount: 3, reset-hours: 24, rerolls: 1}
+weekly: {amount: 2, reset-hours: 168}
+bossbar: {enabled: true, color: BLUE, text: "<gradient:#00E5FF:#7B2FF7><quest></gradient> <white><progress>/<goal>"}
+messages:
+  step: "<green>✔ Цель достигнута!"
+  quest-done: "<green>Квест <white><quest></white> выполнен! <aqua>+<xp> XP"
+  level-up: "<gradient:#FFD700:#FF6EC7>ʙᴀᴛᴛʟᴇ ᴘᴀss: уровень <level>!"
+  claimed: "<green>Награды получены: <white><amount>"
+  bought: "<green>Куплено: <item>"
+  no-money: "<red>Недостаточно средств."
+  no-perm: "<red>Нет прав."

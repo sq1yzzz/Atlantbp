@@ -1,0 +1,15 @@
+name: AtlantQuestPro
+version: '${project.version}'
+main: world.atlant.quest.AtlantQuestPro
+api-version: '1.21.4'
+softdepend: [PlaceholderAPI, Vault]
+libraries: ['org.xerial:sqlite-jdbc:3.47.1.0']
+commands:
+  bp: {description: Battle Pass}
+  quests: {description: Квесты}
+  cosmetics: {description: Магазин косметики, aliases: [shop]}
+  aqp: {description: Админ-команды, usage: '/aqp <progress|cosmetic|reload>'}
+permissions:
+  aqp.admin: {default: op}
+  aqp.daily.reroll: {default: op}
+  aqp.battlepass.vip: {default: false}

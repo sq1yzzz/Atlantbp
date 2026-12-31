@@ -1,0 +1,19 @@
+title: "<gradient:#00E5FF:#7B2FF7>ʙᴀᴛᴛʟᴇ ᴘᴀss</gradient>"
+season: 1          # смена номера сбрасывает прогресс БП
+levels: 28
+xp-per-level: 500
+# Награды уровней идут по кругу из cycle; overrides заменяет конкретный уровень
+cycle:
+  free:
+    - {icon: GOLD_NUGGET, name: "<gold>100 ʍᴄ-ᴋᴏиɴᴏʙ", commands: ["eco give %player% 100"]}
+    - {icon: GOLD_INGOT, name: "<gold>200 ʍᴄ-ᴋᴏиɴᴏʙ", commands: ["eco give %player% 200"]}
+    - {icon: TRIPWIRE_HOOK, name: "<yellow>ᴋᴇйᴄ", commands: ["crates key give %player% common 1"]}
+  vip:
+    - {icon: PRISMARINE_CRYSTALS, name: "<aqua>25 ᴀᴛʟᴀɴᴛᴏʙ", commands: ["points give %player% 25"]}
+    - {icon: EXPERIENCE_BOTTLE, name: "<light_purple>ʙуᴄᴛᴇᴩ", commands: ["booster give %player% xp 1"]}
+    - {icon: PRISMARINE_SHARD, name: "<aqua>50 ᴀᴛʟᴀɴᴛᴏʙ", commands: ["points give %player% 50"]}
+overrides:
+  7: {vip: {icon: GOLDEN_HELMET, name: "<gold>ᴋᴏᴩᴏнᴀ", commands: ["aqp cosmetic give %player% hat_crown"]}}
+  14: {vip: {icon: BLAZE_POWDER, name: "<red>ᴏᴦнᴇнныᴇ ᴋᴩыᴧья", commands: ["aqp cosmetic give %player% wings_fire"]}}
+  21: {vip: {icon: ALLAY_SPAWN_EGG, name: "<aqua>ᴨиᴛᴏʍᴇц", commands: ["aqp cosmetic give %player% pet_star"]}}
+  28: {vip: {icon: ENDER_CHEST, name: "<gradient:#FFD700:#FF0080>ᴋᴇйᴄ ᴄ дᴏнᴀᴛᴏʍ</gradient>", commands: ["crates key give %player% donate 1"]}}
