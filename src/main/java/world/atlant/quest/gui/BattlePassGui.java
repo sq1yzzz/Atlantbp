@@ -20,8 +20,8 @@ public final class BattlePassGui extends Menu {
         var d = pl.data(p);
         int level = bp.level(d), into = level >= bp.levels() ? bp.perLevel() : d.xp % bp.perLevel();
         boolean vip = bp.vip(p, d);
-        set(9, Text.item(Material.OAK_SIGN, "<white>Бесплатно", false));
-        set(27, Text.item(Material.GOLD_BLOCK, "<gradient:#FFD700:#FF6EC7>ᴠɪᴘ ᴘᴀss", vip));
+        set(9, invisible("<white>Бесплатно"));
+        set(27, invisible("<gradient:#FFD700:#FF6EC7>ᴠɪᴘ ᴘᴀss"));
         for (int i = 0; i < 7; i++) {
             int l = page * 7 + i + 1;
             if (l > bp.levels()) break;
