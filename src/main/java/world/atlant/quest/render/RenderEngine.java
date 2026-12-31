@@ -7,6 +7,10 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.entity.*;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerPortalEvent;
+import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionEffectType;
@@ -21,7 +25,7 @@ import world.atlant.quest.model.Quest;
 import world.atlant.quest.util.Text;
 import java.util.*;
 
-public final class RenderEngine {
+public final class RenderEngine implements Listener {
     private static final class Visual {
         final List<ItemDisplay> arrow = new ArrayList<>(), hat = new ArrayList<>(), pet = new ArrayList<>();
         ItemDisplay left, right, mHat, mPet, mArrow;
@@ -45,6 +49,18 @@ public final class RenderEngine {
     public RenderEngine(AtlantQuestPro pl) {
         this.pl = pl;
         key = new NamespacedKey(pl, "display");
+        pl.getServer().getPluginManager().registerEvents(this, pl);
+    }
+
+    // пассажиры мешают переходу между мирами: снимаем заранее, tick() создаст заново
+    @EventHandler(ignoreCancelled = true)
+    public void onTeleport(PlayerTeleportEvent e) {
+        if (e.getTo().getWorld() != e.getFrom().getWorld()) remove(e.getPlayer());
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onPortal(PlayerPortalEvent e) {
+        remove(e.getPlayer());
     }
 
     public void tick() {
@@ -77,13 +93,17 @@ public final class RenderEngine {
     private void hat(Player p, PlayerData d, Visual v, Location base) {
         Cosmetic c = pl.cosmetics().visible(p, d, Cosmetic.Type.HAT);
         if (c == null || p.isGliding() || p.isSwimming()) { drop(v.hat); v.mHat = kill(v.mHat); return; }
-        // ставим в центр головы: наклон и поворот детали получают от самой сущности
         Location l = base.clone().add(0, p.getEyeHeight(), 0);
         l.setYaw(p.getLocation().getYaw());
         l.setPitch(Math.max(-60, Math.min(60, p.getLocation().getPitch())));
         if (MODELS.contains(c.id())) {
             drop(v.hat);
-            v.mHat = model(v.mHat, c, c.id(), l, ItemDisplay.ItemDisplayTransform.HEAD, new Vector3f(0, 0.12f, 0), new Quaternionf(), 1f, 1, null);
+            // пассажир: клиент двигает шляпу вместе с игроком без отставания
+            float y = (float) (p.getEyeHeight() + 0.12 - p.getHeight());
+            v.mHat = model(v.mHat, c, c.id(), l, ItemDisplay.ItemDisplayTransform.HEAD, new Vector3f(0, y, 0), new Quaternionf(), 1f, 2, null);
+            mount(p, v.mHat, l.getYaw(), l.getPitch());
+            // шлем перекрывает лицо, поэтому владельцу не показываем
+            if (c.id().equals("hat_space")) p.hideEntity(pl, v.mHat);
             return;
         }
         v.mHat = kill(v.mHat);
@@ -100,7 +120,7 @@ public final class RenderEngine {
             at.setYaw(p.getBodyYaw());
             at.setPitch(0);
             v.mPet = model(v.mPet, c, c.id(), at, ItemDisplay.ItemDisplayTransform.HEAD,
-                    new Vector3f(-0.35f, (float) Math.sin(t * 0.1) * 0.08f, 0), new Quaternionf(), 1f, 3, null);
+                    new Vector3f(-0.35f, (float) Math.sin(t * 0.1) * 0.08f, -0.35f), new Quaternionf(), 1f, 3, null);
             return;
         }
         v.mPet = kill(v.mPet);
@@ -169,13 +189,16 @@ public final class RenderEngine {
             return;
         }
         if (MODELS.contains(c.id())) {
-            Location at = base.clone().add(0, p.isSneaking() ? 0.95 : 1.2, 0);
-            at.setYaw(p.getBodyYaw());
+            Location at = p.getLocation().add(0, p.isSneaking() ? 0.95 : 1.2, 0);
+            float yaw = p.getBodyYaw(), wave = 0.2f + 0.18f * (float) Math.sin(t * 0.15);
+            at.setYaw(yaw);
             at.setPitch(0);
-            float wave = 0.2f + 0.18f * (float) Math.sin(t * 0.15);
-            Vector3f off = new Vector3f(0, 0.4f, 0.15f);
+            // высота относительно точки посадки пассажира; pitch всегда 0
+            Vector3f off = new Vector3f(0, (float) ((p.isSneaking() ? 1.35 : 1.6) - p.getHeight()), 0.05f);
             v.left = model(v.left, c, c.id() + "_l", at, ItemDisplay.ItemDisplayTransform.HEAD, off, new Quaternionf().rotationY(-wave), 1f, 2, null);
             v.right = model(v.right, c, c.id() + "_r", at, ItemDisplay.ItemDisplayTransform.HEAD, off, new Quaternionf().rotationY(wave), 1f, 2, null);
+            mount(p, v.left, yaw, 0);
+            mount(p, v.right, yaw, 0);
             if (t % 6 == 0) {
                 double a = Math.toRadians(p.getBodyYaw());
                 for (int side = -1; side <= 1; side += 2)
@@ -318,11 +341,16 @@ public final class RenderEngine {
                 if (owner != null) x.setVisibleByDefault(false);
             });
             if (owner != null) owner.showEntity(pl, e);
-        } else e.teleport(l);
+        } else if (!e.isInsideVehicle()) e.teleport(l);
         e.setInterpolationDelay(0);
-        e.setInterpolationDuration(2);
+        e.setInterpolationDuration(smooth);
         e.setTransformation(new Transformation(offset, rot, new Vector3f(scale), new Quaternionf()));
         return e;
+    }
+
+    private void mount(Player p, ItemDisplay e, float yaw, float pitch) {
+        if (!p.equals(e.getVehicle())) p.addPassenger(e);
+        e.setRotation(yaw, pitch);
     }
 
     private void drop(List<ItemDisplay> list) {
