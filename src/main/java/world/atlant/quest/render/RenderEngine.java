@@ -3,6 +3,7 @@ package world.atlant.quest.render;
 import org.bukkit.Color;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.entity.*;
@@ -23,10 +24,18 @@ import java.util.*;
 public final class RenderEngine {
     private static final class Visual {
         final List<ItemDisplay> arrow = new ArrayList<>(), hat = new ArrayList<>(), pet = new ArrayList<>();
-        ItemDisplay left, right;
+        ItemDisplay left, right, mHat, mPet, mArrow;
         TextDisplay label;
         Vector last, petPos;
     }
+
+    /** Косметика с готовыми моделями antlant:cos/<id>; всё остальное рисуется по parts из cosmetics.yml */
+    private static final Set<String> MODELS = Set.of(
+            "hat_dragon", "hat_beacon", "hat_space", "hat_amethyst", "hat_skull", "hat_totem", "hat_lantern", "hat_cake",
+            "hat_pumpkin", "hat_star", "hat_conduit", "hat_crown", "hat_santa", "hat_cylinder", "hat_halo", "hat_horns",
+            "wings_fire", "wings_angel", "wings_dragon", "wings_soul", "wings_sakura", "wings_storm", "wings_crystal",
+            "pet_star", "pet_slime", "pet_heart", "pet_skull", "pet_eye", "pet_bee", "pet_ghost",
+            "arrow_default", "arrow_fire", "arrow_end", "arrow_trident");
 
     private final AtlantQuestPro pl;
     private final NamespacedKey key;
@@ -58,7 +67,7 @@ public final class RenderEngine {
             hat(p, d, v, base);
             pet(p, d, v, base);
             if (t % Math.max(1, pl.getConfig().getInt("render.period", 2)) == 0) arrow(p, d, v, base);
-            if (t % 3 == 0) wings(p, d, v, base);
+            wings(p, d, v, base);
             Cosmetic trail = pl.cosmetics().visible(p, d, Cosmetic.Type.TRAIL);
             if (trail != null && t % 3 == 0 && move.lengthSquared() > 0.005)
                 particle(p, trail.particle(), p.getLocation().add(0, 0.15, 0), 2, 0.2);
@@ -67,18 +76,34 @@ public final class RenderEngine {
 
     private void hat(Player p, PlayerData d, Visual v, Location base) {
         Cosmetic c = pl.cosmetics().visible(p, d, Cosmetic.Type.HAT);
-        if (c == null || p.isGliding() || p.isSwimming()) { drop(v.hat); return; }
+        if (c == null || p.isGliding() || p.isSwimming()) { drop(v.hat); v.mHat = kill(v.mHat); return; }
         // ставим в центр головы: наклон и поворот детали получают от самой сущности
         Location l = base.clone().add(0, p.getEyeHeight(), 0);
         l.setYaw(p.getLocation().getYaw());
         l.setPitch(Math.max(-60, Math.min(60, p.getLocation().getPitch())));
+        if (MODELS.contains(c.id())) {
+            drop(v.hat);
+            v.mHat = model(v.mHat, c, c.id(), l, ItemDisplay.ItemDisplayTransform.HEAD, new Vector3f(0, 0.12f, 0), new Quaternionf(), 1f, 1, null);
+            return;
+        }
+        v.mHat = kill(v.mHat);
         Quaternionf turn = new Quaternionf().rotationY(c.spin() ? t * 0.08f : 0);
         rig(v.hat, c, l, turn, 1, null, c.spin() && t % 2 == 0);
     }
 
     private void pet(Player p, PlayerData d, Visual v, Location base) {
         Cosmetic c = pl.cosmetics().visible(p, d, Cosmetic.Type.PET);
-        if (c == null) { drop(v.pet); v.petPos = null; return; }
+        if (c == null) { drop(v.pet); v.mPet = kill(v.mPet); v.petPos = null; return; }
+        if (MODELS.contains(c.id())) { // место у плеча задано display.head модели
+            drop(v.pet);
+            Location at = base.clone().add(0, p.isSneaking() ? 1.1 : 1.35, 0);
+            at.setYaw(p.getBodyYaw());
+            at.setPitch(0);
+            v.mPet = model(v.mPet, c, c.id(), at, ItemDisplay.ItemDisplayTransform.HEAD,
+                    new Vector3f(-0.35f, (float) Math.sin(t * 0.1) * 0.08f, 0), new Quaternionf(), 1f, 3, null);
+            return;
+        }
+        v.mPet = kill(v.mPet);
         double a = Math.toRadians(p.getLocation().getYaw());
         Vector goal = base.toVector().add(new Vector(-Math.cos(a) * 0.9, 1.5 + Math.sin(t * 0.1) * 0.12, -Math.sin(a) * 0.9));
         // питомец догоняет хозяина плавно, а не приклеен к плечу
@@ -96,6 +121,7 @@ public final class RenderEngine {
         double reach = pl.getConfig().getDouble("render.reach-distance", 3.5);
         if (c == null || target == null || target.getWorld() != p.getWorld() || target.distance(p.getLocation()) < reach) {
             drop(v.arrow);
+            v.mArrow = kill(v.mArrow);
             v.label = kill(v.label);
             return;
         }
@@ -110,7 +136,13 @@ public final class RenderEngine {
                 .rotateX((float) -Math.asin(Math.max(-1, Math.min(1, dir.y))));
         // лёгкий «толчок» вперёд-назад, чтобы стрелка выглядела живой
         Location body = l.clone().add(Vector.fromJOML(dir).multiply(Math.sin(t * 0.2) * 0.08));
-        rig(v.arrow, c, body, rot, 2, p, true);
+        if (MODELS.contains(c.id())) {
+            drop(v.arrow);
+            v.mArrow = model(v.mArrow, c, c.id(), body, ItemDisplay.ItemDisplayTransform.NONE, new Vector3f(), rot, 0.8f, 2, p);
+        } else {
+            v.mArrow = kill(v.mArrow);
+            rig(v.arrow, c, body, rot, 2, p, true);
+        }
 
         Location text = l.clone().add(0, 0.5, 0);
         if (v.label == null || !v.label.isValid() || v.label.getWorld() != text.getWorld() || v.label.getLocation().distanceSquared(text) > 64) {
@@ -136,6 +168,22 @@ public final class RenderEngine {
             v.right = kill(v.right);
             return;
         }
+        if (MODELS.contains(c.id())) {
+            Location at = base.clone().add(0, p.isSneaking() ? 0.95 : 1.2, 0);
+            at.setYaw(p.getBodyYaw());
+            at.setPitch(0);
+            float wave = 0.2f + 0.18f * (float) Math.sin(t * 0.15);
+            Vector3f off = new Vector3f(0, 0.4f, 0.15f);
+            v.left = model(v.left, c, c.id() + "_l", at, ItemDisplay.ItemDisplayTransform.HEAD, off, new Quaternionf().rotationY(-wave), 1f, 2, null);
+            v.right = model(v.right, c, c.id() + "_r", at, ItemDisplay.ItemDisplayTransform.HEAD, off, new Quaternionf().rotationY(wave), 1f, 2, null);
+            if (t % 6 == 0) {
+                double a = Math.toRadians(p.getBodyYaw());
+                for (int side = -1; side <= 1; side += 2)
+                    particle(p, c.particle(), at.clone().add(side * Math.cos(a) + Math.sin(a) * 0.3, 0.3, side * Math.sin(a) - Math.cos(a) * 0.3), 1, 0.05);
+            }
+            return;
+        }
+        if (t % 3 != 0) return;
         float yaw = (float) Math.toRadians(-p.getBodyYaw());
         float flap = 0.35f + 0.25f * (float) Math.sin(t * 0.13);
         Location origin = base.clone().add(0, p.isSneaking() ? 0.95 : 1.2, 0);
@@ -254,6 +302,29 @@ public final class RenderEngine {
         });
     }
 
+    /** Одна сущность с моделью из ресурс-пака; пересоздаётся только при смене модели или мира */
+    private ItemDisplay model(ItemDisplay e, Cosmetic c, String name, Location l, ItemDisplay.ItemDisplayTransform mode,
+                              Vector3f offset, Quaternionf rot, float scale, int smooth, Player owner) {
+        if (e == null || !e.isValid() || e.getWorld() != l.getWorld() || e.getLocation().distanceSquared(l) >= 64
+                || !name.equals(e.getPersistentDataContainer().get(key, PersistentDataType.STRING))) {
+            kill(e);
+            ItemStack item = new ItemStack(Material.PAPER);
+            item.editMeta(m -> m.setItemModel(new NamespacedKey("antlant", "cos/" + name)));
+            e = l.getWorld().spawn(l, ItemDisplay.class, x -> {
+                setup(x, name, smooth);
+                x.setItemStack(item);
+                x.setItemDisplayTransform(mode);
+                if (c.glow()) x.setBrightness(new Display.Brightness(15, 15));
+                if (owner != null) x.setVisibleByDefault(false);
+            });
+            if (owner != null) owner.showEntity(pl, e);
+        } else e.teleport(l);
+        e.setInterpolationDelay(0);
+        e.setInterpolationDuration(2);
+        e.setTransformation(new Transformation(offset, rot, new Vector3f(scale), new Quaternionf()));
+        return e;
+    }
+
     private void drop(List<ItemDisplay> list) {
         list.forEach(Entity::remove);
         list.clear();
@@ -285,6 +356,7 @@ public final class RenderEngine {
         Visual v = visuals.remove(p.getUniqueId());
         if (v == null) return;
         drop(v.arrow); drop(v.hat); drop(v.pet); kill(v.left); kill(v.right); kill(v.label);
+        kill(v.mHat); kill(v.mPet); kill(v.mArrow);
     }
     public void clear() {
         pl.getServer().getOnlinePlayers().forEach(this::remove);
