@@ -68,4 +68,10 @@ public final class BattlePassGui extends Menu {
         ItemStack i = Text.item(taken ? Material.MINECART : bp.icon(r), r.getString("name", "?"), ready, "<dark_gray>Уровень " + level, status);
         set(slot, i, c -> { bp.claim(p, level, vip); draw(); });
     }
+        private static ItemStack invisible(String name) {
+        ItemStack i = Text.item(Material.PAPER, name, false);
+        i.editMeta(m -> m.setItemModel(new org.bukkit.NamespacedKey("antlant", "panel")));
+        return i;
+    }
+
 }
