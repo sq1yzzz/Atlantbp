@@ -9,7 +9,8 @@ import world.atlant.quest.util.Text;
 import java.util.Map;
 
 public final class QuestGui extends Menu {
-    public QuestGui(AtlantQuestPro pl, Player p) { super(pl, p, 54, "<gradient:#00E5FF:#7B2FF7><bold>ᴋʙᴇᴄᴛы"); }
+public QuestGui(AtlantQuestPro pl, Player p) { super(pl, p, 54, "<white>\ue800\uea04\ue807\uea05\ue807\ue808\uea06\ue807\uea07\ue807"); }
+
 
     @Override protected void build() {
         var d = pl.data(p);
