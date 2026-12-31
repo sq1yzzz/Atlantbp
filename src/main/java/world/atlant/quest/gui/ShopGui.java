@@ -8,23 +8,35 @@ import world.atlant.quest.util.Text;
 
 public final class ShopGui extends Menu {
     private static final String[] NAMES = {"Шляпы", "Крылья", "Питомцы", "Стрелки", "Следы"};
+    private static final String[] TITLES = {
+            "<white>\ue800\uea08\ue807\uea09\ue807\ue808\uea0a\ue807\uea0b\ue807",
+            "<white>\ue800\uea0c\ue807\uea0d\ue807\ue808\uea0e\ue807\uea0f\ue807",
+            "<white>\ue800\uea10\ue807\uea11\ue807\ue808\uea12\ue807\uea13\ue807",
+            "<white>\ue800\uea14\ue807\uea15\ue807\ue808\uea16\ue807\uea17\ue807",
+            "<white>\ue800\uea18\ue807\uea19\ue807\ue808\uea1a\ue807\uea1b\ue807"
+    };
     private static final Material[] ICONS = {Material.GOLDEN_HELMET, Material.ELYTRA, Material.BONE, Material.COMPASS, Material.FIREWORK_STAR};
     private Cosmetic.Type type = Cosmetic.Type.HAT;
     private int page;
     private String confirm;
 
-    public ShopGui(AtlantQuestPro pl, Player p) { super(pl, p, 54, pl.cosmetics().title()); }
+    public ShopGui(AtlantQuestPro pl, Player p) { this(pl, p, Cosmetic.Type.HAT); }
+    public ShopGui(AtlantQuestPro pl, Player p, Cosmetic.Type type) {
+        super(pl, p, 54, TITLES[type.ordinal()]);
+        this.type = type;
+    }
 
     @Override protected void build() {
         var d = pl.data(p);
         var cos = pl.cosmetics();
         for (Cosmetic.Type t : Cosmetic.Type.values())
             set(t.ordinal() + 2, Text.item(ICONS[t.ordinal()], "<gradient:#00E5FF:#7B2FF7>" + NAMES[t.ordinal()], t == type), c -> {
-                type = t;
+                if (t != type) { new ShopGui(pl, p, t).open(); return; }
                 page = 0;
                 confirm = null;
                 draw();
             });
+
         help(0, "<gray>Сверху выберите категорию",
                 "<yellow>ЛКМ <gray>— купить, надеть или снять",
                 "<yellow>ПКМ <gray>— примерить на 10 секунд",
